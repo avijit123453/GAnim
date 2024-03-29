@@ -8,14 +8,11 @@ import Animated, {
 } from 'react-native-reanimated';
 
 const ReplyMessage = ({clearReply, message}) => {
-  const [isOpen, setIsOpen] = useState(false);
   const boxHeight = useSharedValue(0);
-
   const isUser = message?.sender !== 'Bob';
 
-  const toggleBox = () => {
-    setIsOpen(!isOpen);
-    boxHeight.value = withTiming(isOpen ? 0 : 65, {duration: 300});
+  const toggleBox = (status) => {
+    boxHeight.value = withTiming(status ? 65 : 0, {duration: 300});
   };
 
   const animatedStyle = useAnimatedStyle(() => {
@@ -34,10 +31,8 @@ const ReplyMessage = ({clearReply, message}) => {
   });
 
   useEffect(() => {
-    if (isOpen == false && message !== null) {
-      toggleBox();
-    }
-  }, [message, isOpen]);
+    toggleBox(message !== null);
+  }, [message]);
 
   const animatedImgStyle = useAnimatedStyle(() => {
     return {

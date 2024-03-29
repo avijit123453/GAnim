@@ -59,6 +59,8 @@ const ChatList = () => {
     setTimeout(() => messageRef?.current?.scrollToEnd(true), 800);
   }
 
+  console.log('messagesList -- ',messagesList);
+
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -80,7 +82,10 @@ const ChatList = () => {
           reply={replyMessage}
           clearReply={clearReplyMessage}
           onScroll={() => scrollToEnd()}
-          onSend={_message => console.log('MMMM ->> ',_message)}
+          onSend={_message => {
+            setMessagesList(pre => ([...pre,_message]));
+            setReplyMessage(null)
+          }}
         />
       </SafeAreaView>
     </KeyboardAvoidingView>

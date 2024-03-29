@@ -58,6 +58,7 @@ const ChatInput = ({reply, clearReply, onScroll, onSend}) => {
               }
 
               onPress(obj);
+              setInput('');
             } else {
               // log
             }

@@ -4,25 +4,54 @@ import {GestureHandlerRootView, Swipeable} from 'react-native-gesture-handler';
 
 const ChatItem = ({updateRowRef, setReplyOnSwipeOpen, ...props}) => {
   function Message({index, item}) {
+    const isUser = item?.sender == 'Alice';
+
     return (
       <View
         style={{
           maxWidth: 280,
-          backgroundColor: item?.sender == 'Alice' ? '#dcdcdc' : 'green',
-          alignSelf: item?.sender == 'Alice' ? 'flex-start' : 'flex-end',
+          backgroundColor: isUser
+            ? 'rgba(121, 178, 243,0.3)'
+            : 'rgba(116, 208, 103,0.3)',
+          alignSelf: isUser ? 'flex-start' : 'flex-end',
           marginVertical: 8,
           borderTopLeftRadius: 20,
-          borderBottomLeftRadius: item?.sender !== 'Alice' ? 20 : 0,
+          borderBottomLeftRadius: !isUser ? 20 : 0,
           borderTopRightRadius: 20,
-          borderBottomRightRadius: item?.sender == 'Alice' ? 20 : 0,
-          paddingHorizontal: 15,
-          paddingVertical: 8,
+          borderBottomRightRadius: isUser ? 20 : 0,
+          paddingHorizontal: item?.reply ? 2 : 15,
+          paddingTop: item?.reply ? 2 : 8,
+          paddingBottom: 8,
           marginHorizontal: 8,
         }}>
+        {item?.reply && (
+          <View
+            style={{
+              maxWidth: 280,
+              borderRadius: 12,
+              marginHorizontal: 6,
+              marginVertical: 8,
+              borderLeftColor:
+                item?.reply?.sender == 'Alice' ? '#2196F3' : 'green',
+              backgroundColor: 'rgba(0,0,0,0.06)',
+              borderLeftWidth: 3,
+              paddingHorizontal: 15,
+              paddingVertical: 8,
+            }}>
+            <Text
+              style={{
+                fontSize: 14,
+                color: 'black',
+              }}>
+              {item?.reply?.message}
+            </Text>
+          </View>
+        )}
         <Text
           style={{
+            marginHorizontal: item?.reply ? 15 : 0,
             fontSize: 14,
-            color: item?.sender !== 'Alice' ? 'white' : 'black',
+            color: 'black',
           }}>
           {item?.message}
         </Text>
@@ -34,16 +63,14 @@ const ChatItem = ({updateRowRef, setReplyOnSwipeOpen, ...props}) => {
             width: 18,
             resizeMode: 'contain',
             position: 'absolute',
-            alignSelf: item?.sender !== 'Alice' ? 'flex-end' : 'flex-start',
-            transform: [
-              {scaleX: item?.sender !== 'Alice' ? 1 : -1},
-              {rotate: '10deg'},
-            ],
-            tintColor: item?.sender !== 'Alice' ? '#DCF8C7' : 'white',
+            alignSelf: !isUser ? 'flex-end' : 'flex-start',
+            transform: [{scaleX: !isUser ? 1 : -1}, {rotate: '10deg'}],
             bottom: -7,
-            tintColor: item?.sender == 'Alice' ? '#dcdcdc' : 'green',
-            right: item?.sender == 'Alice' ? undefined : -12,
-            left: item?.sender == 'Alice' ? -12 : undefined,
+            tintColor: isUser
+              ? 'rgba(121, 178, 243,0.3)'
+              : 'rgba(116, 208, 103,0.3)',
+            right: isUser ? undefined : -13,
+            left: isUser ? -13 : undefined,
           }}
         />
       </View>
