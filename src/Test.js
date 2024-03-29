@@ -186,16 +186,77 @@
 
 // export default ContentAnimationExample;
 
-
-import { View, Text } from 'react-native'
-import React from 'react'
+import {View, Text, TouchableOpacity, Animated} from 'react-native';
+import React, {useRef, useState} from 'react';
 
 const Test = () => {
-  return (
-    <View>
-      <Text>Test</Text>
-    </View>
-  )
-}
+  const animCircle = useRef(new Animated.Value(0)).current;
+  const animOpacity = useRef(new Animated.Value(1)).current;
 
-export default Test
+  function onStart() {
+    Animated.parallel([
+      Animated.loop(
+        Animated.timing(animCircle, {
+          toValue: 1,
+          duration: 2000,
+          delay: 1000,
+        }),
+      ),
+      Animated.loop(
+        Animated.timing(animOpacity, {
+          toValue: 0,
+          duration: 2000,
+          delay: 1000,
+        }),
+      ),
+    ]).start();
+  }
+
+  const size = animCircle.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, 100],
+  });
+
+  return (
+    <View
+      style={{
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'black',
+      }}>
+      <Animated.View
+        style={{
+          height: size,
+          width: size,
+          opacity: animOpacity,
+          borderRadius: 100,
+          borderColor: 'white',
+          borderWidth: 1,
+          position: 'absolute',
+        }}
+      />
+      <TouchableOpacity
+        onPress={onStart}
+        activeOpacity={0.2}
+        style={{
+          backgroundColor: 'green',
+          width: 45,
+          height: 45,
+          borderRadius: 45,
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}>
+        <Text
+          style={{
+            color: 'white',
+            fontSize: 16,
+          }}>
+          Call
+        </Text>
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+export default Test;

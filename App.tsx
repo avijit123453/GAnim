@@ -8,8 +8,8 @@ import Login from './src/reactAnim/Login';
 // import TextAnimation from './src/reactAnim/TextAnimation';
 
 const App = () => {
-  // return <TextAnimation/>;
-  return <ChatList/>
+  return <Test/>;
+  // return <ChatList/>
 };
 
 export default App;
